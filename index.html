@@ -17,28 +17,24 @@
     :root {
       --bg-primary: #1a1418;
       --bg-secondary: #231e22;
-      --bg-elevated: #2e272c;
-      --bg-hover: #3d3439;
-      --warmgray-800: #2e272c;
       --warmgray-700: #3d3439;
       --warmgray-600: #5a4f55;
       --warmgray-500: #7a6e75;
-      --warmgray-400: #9e919a;
       --warmgray-300: #bfb5bb;
       --warmgray-200: #d9d2d6;
-      --pink-600: #c2185b;
       --pink-500: #e91e8a;
       --pink-400: #f246a6;
       --pink-300: #f77fbe;
-      --green-400: #4ade80;
-      --amber-400: #fbbf24;
-      --red-400: #f87171;
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html, body {
+      height: 100%;
     }
 
     body {
@@ -49,11 +45,8 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
-    }
-
-    h1, h2, h3, h4, h5, h6 {
-      font-family: 'Nunito', sans-serif;
-      line-height: 1.2;
+      display: flex;
+      flex-direction: column;
     }
 
     a {
@@ -94,12 +87,14 @@
 
     /* Hero */
     .hero {
+      flex: 1;
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
-      padding: 4rem 2rem 6rem;
+      padding: 0 2rem 4rem;
     }
 
     .hero-glow {
@@ -222,205 +217,6 @@
       padding: 0.75rem 0;
     }
 
-    /* Features */
-    .features {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 4rem 2rem;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-    }
-
-    .feature-card {
-      background: var(--bg-secondary);
-      border: 1px solid var(--warmgray-800);
-      border-radius: 12px;
-      padding: 1.75rem;
-    }
-
-    .feature-icon {
-      font-size: 1.5rem;
-      margin-bottom: 0.75rem;
-      display: block;
-    }
-
-    .feature-card h3 {
-      font-family: 'Nunito', sans-serif;
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--warmgray-200);
-      margin-bottom: 0.5rem;
-    }
-
-    .feature-card p {
-      font-size: 0.9rem;
-      color: var(--warmgray-500);
-      line-height: 1.55;
-    }
-
-    /* Fade-up animation */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-    }
-
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .fade-up:nth-child(2) { transition-delay: 0.1s; }
-    .fade-up:nth-child(3) { transition-delay: 0.2s; }
-    .fade-up:nth-child(4) { transition-delay: 0.3s; }
-
-    /* Kanban Section */
-    .kanban-section {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 2rem 2rem 6rem;
-    }
-
-    .kanban-board {
-      background: var(--bg-secondary);
-      border: 1px solid var(--warmgray-800);
-      border-radius: 16px;
-      padding: 1.5rem;
-      overflow-x: auto;
-      box-shadow: 0 0 60px rgba(242, 70, 166, 0.08);
-    }
-
-    .kanban-columns {
-      display: flex;
-      gap: 0.75rem;
-      min-width: 800px;
-    }
-
-    .kanban-column {
-      flex: 1;
-      min-width: 160px;
-      background: var(--bg-elevated);
-      border-radius: 10px;
-      padding: 0.875rem;
-    }
-
-    .kanban-column-header {
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--warmgray-500);
-      margin-bottom: 0.75rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .kanban-column-header.active {
-      color: var(--pink-400);
-    }
-
-    .kanban-column-header.amber {
-      color: var(--amber-400);
-    }
-
-    .kanban-column-header.green {
-      color: var(--green-400);
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--pink-500);
-      animation: pulse 2s ease-in-out infinite;
-      display: inline-block;
-    }
-
-    @keyframes pulse {
-      0% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.5; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    .kanban-card {
-      background: var(--bg-primary);
-      border: 1px solid var(--warmgray-800);
-      border-radius: 8px;
-      padding: 0.7rem 0.8rem;
-      margin-bottom: 0.5rem;
-      font-size: 0.8rem;
-      color: var(--warmgray-300);
-      line-height: 1.4;
-    }
-
-    .kanban-card:last-child {
-      margin-bottom: 0;
-    }
-
-    .kanban-card.agent {
-      border-color: rgba(242, 70, 166, 0.3);
-    }
-
-    .kanban-card .card-label {
-      font-size: 0.65rem;
-      color: var(--warmgray-500);
-      margin-top: 0.35rem;
-    }
-
-    .kanban-activity {
-      border-top: 1px solid var(--warmgray-800);
-      margin-top: 1.25rem;
-      padding-top: 1rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--warmgray-500);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .kanban-activity .activity-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--pink-500);
-      flex-shrink: 0;
-    }
-
-    /* Footer CTA */
-    .footer-cta {
-      border-top: 1px solid var(--warmgray-800);
-      text-align: center;
-      padding: 5rem 2rem 3rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .footer-cta h2 {
-      font-weight: 700;
-      font-size: 1.75rem;
-      color: var(--warmgray-200);
-      margin-bottom: 0.75rem;
-    }
-
-    .footer-cta .footer-sub {
-      color: var(--warmgray-500);
-      font-size: 0.95rem;
-      margin-bottom: 2rem;
-    }
-
-    .footer-brand {
-      margin-top: 4rem;
-      font-size: 0.85rem;
-      color: var(--warmgray-600);
-    }
-
     /* Responsive */
     @media (max-width: 768px) {
       .site-header {
@@ -428,24 +224,7 @@
       }
 
       .hero {
-        padding: 3rem 1.5rem 4rem;
-      }
-
-      .features {
-        padding: 3rem 1.5rem;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .kanban-section {
-        padding: 2rem 1rem 4rem;
-      }
-
-      .kanban-board {
-        padding: 1rem;
-        border-radius: 12px;
+        padding: 0 1.5rem 3rem;
       }
 
       .waitlist-form {
@@ -455,33 +234,10 @@
       .waitlist-form button {
         width: 100%;
       }
-
-      .footer-cta {
-        padding: 4rem 1.5rem 2.5rem;
-      }
-
-      .footer-cta h2 {
-        font-size: 1.4rem;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-glow, .pulse-dot { animation: none; }
-      .fade-up { opacity: 1; transform: none; transition: none; }
-    }
-
-    @media (max-width: 480px) {
-      .hero {
-        padding: 2rem 1rem 3rem;
-      }
-
-      .feature-card {
-        padding: 1.25rem;
-      }
-
-      .kanban-board {
-        padding: 0.75rem;
-      }
+      .hero-glow { animation: none; }
     }
   </style>
 </head>
@@ -505,75 +261,6 @@
     </div>
   </section>
 
-  <section class="features">
-    <div class="features-grid">
-      <div class="feature-card fade-up">
-        <span class="feature-icon" aria-hidden="true">&#x1F5C2;&#xFE0F;</span>
-        <h3>Kanban for agents</h3>
-        <p>Organize tasks across columns. Drag, prioritize, assign to AI agents or yourself.</p>
-      </div>
-      <div class="feature-card fade-up">
-        <span class="feature-icon" aria-hidden="true">&#x1F916;</span>
-        <h3>Agents that ship</h3>
-        <p>Assign a task, agents spin up in git worktrees and start coding autonomously.</p>
-      </div>
-      <div class="feature-card fade-up">
-        <span class="feature-icon" aria-hidden="true">&#x1F440;</span>
-        <h3>You're the PM</h3>
-        <p>Review PRs, leave comments, redirect work. Stay in control without doing the typing.</p>
-      </div>
-      <div class="feature-card fade-up">
-        <span class="feature-icon" aria-hidden="true">&#x26A1;</span>
-        <h3>Real-time streaming</h3>
-        <p>Watch agent progress live. Every commit, every comment, as it happens.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="kanban-section">
-    <div class="kanban-board fade-up">
-      <div class="kanban-columns">
-        <div class="kanban-column">
-          <div class="kanban-column-header">Later</div>
-          <div class="kanban-card">Payment integration</div>
-        </div>
-        <div class="kanban-column">
-          <div class="kanban-column-header">Sprint</div>
-          <div class="kanban-card">Auth system</div>
-          <div class="kanban-card">API v2 endpoints</div>
-        </div>
-        <div class="kanban-column">
-          <div class="kanban-column-header active"><span class="pulse-dot"></span> In Progress</div>
-          <div class="kanban-card agent">Database schema migration &#x1F916;</div>
-          <div class="kanban-card agent">REST endpoint scaffolding &#x1F916;</div>
-        </div>
-        <div class="kanban-column">
-          <div class="kanban-column-header amber">In Review</div>
-          <div class="kanban-card">PR #14 — Search indexing</div>
-        </div>
-        <div class="kanban-column">
-          <div class="kanban-column-header green">Done</div>
-          <div class="kanban-card">Project setup &#x2713;</div>
-          <div class="kanban-card">CI pipeline &#x2713;</div>
-        </div>
-      </div>
-      <div class="kanban-activity">
-        <span class="activity-dot"></span>
-        <span>agent-1 pushed 3 commits to plnk/task-7 &middot; 2m ago</span>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer-cta">
-    <h2>Get early access</h2>
-    <p class="footer-sub">Be the first to manage your AI team with plnk.</p>
-    <form class="waitlist-form" onsubmit="handleWaitlist(event, this)">
-      <input type="email" placeholder="you@example.com" required aria-label="Email address">
-      <button type="submit">Join Waitlist</button>
-    </form>
-    <div class="footer-brand">plnk.dev</div>
-  </footer>
-
   <script>
     function handleWaitlist(e, form) {
       e.preventDefault();
@@ -586,19 +273,6 @@
       msg.textContent = "Thanks! We\u2019ll be in touch.";
       parent.replaceChild(msg, form);
     }
-
-    var observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.fade-up').forEach(function(el) {
-      observer.observe(el);
-    });
   </script>
 
 </body>
