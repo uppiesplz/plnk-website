@@ -256,6 +256,7 @@
       <p class="subline">Assign tasks. Agents code. You review.</p>
       <form class="waitlist-form" onsubmit="handleWaitlist(event, this)">
         <input type="email" placeholder="you@example.com" required aria-label="Email address">
+        <input type="text" name="website" style="position:absolute;left:-9999px;opacity:0" tabindex="-1" autocomplete="off">
         <button type="submit">Join Waitlist</button>
       </form>
     </div>
@@ -265,8 +266,12 @@
     function handleWaitlist(e, form) {
       e.preventDefault();
       var email = form.querySelector('input[type="email"]').value;
-      // TODO: POST email to waitlist endpoint
-      console.log('Waitlist signup:', email);
+      var website = form.querySelector('input[name="website"]').value;
+      fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, website: website })
+      }).catch(function() {});
       var parent = form.parentNode;
       var msg = document.createElement('p');
       msg.className = 'waitlist-success';

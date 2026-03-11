@@ -1,3 +1,5 @@
-FROM nginx:alpine
-COPY index.html /usr/share/nginx/html/index.html
-EXPOSE 80
+FROM oven/bun:1-alpine
+WORKDIR /app
+COPY server.ts index.html ./
+EXPOSE 3000
+CMD ["bun", "run", "server.ts"]
